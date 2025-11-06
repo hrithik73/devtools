@@ -82,10 +82,10 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-xl font-semibold text-foreground tracking-tight">
-                JSON Visualizer
+                devtool.js
               </h1>
               <p className="text-xs text-muted-foreground/80 mt-0.5">
-                Parse, format, and explore JSON data
+                Devtool for Hritik
               </p>
             </div>
           </div>
