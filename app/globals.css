@@ -1,0 +1,341 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-in-out forwards;
+}
+
+/* JSON View Styling */
+.json-view-wrapper {
+  --w-rjv-font-family: var(--font-mono), monospace;
+  --w-rjv-font-size: 0.875rem;
+  --w-rjv-line-height: 1.75;
+}
+
+.json-view-wrapper .w-rjv {
+  font-family: var(--font-mono), monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.75 !important;
+  background: transparent !important;
+  color: var(--foreground) !important;
+}
+
+/* Better spacing and layout */
+.json-view-wrapper .w-rjv-line {
+  padding: 0.25rem 0 !important;
+  margin: 0 !important;
+  min-height: 1.75rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.json-view-wrapper .w-rjv-line:hover {
+  background: var(--muted) !important;
+  opacity: 0.5 !important;
+  border-radius: 0.375rem !important;
+}
+
+/* Key styling */
+.json-view-wrapper .w-rjv-key-string {
+  font-weight: 500 !important;
+  color: var(--primary) !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  position: relative !important;
+}
+
+.json-view-wrapper .w-rjv-key-string::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: var(--primary) !important;
+  opacity: 0.1 !important;
+  border-radius: 0.25rem !important;
+  z-index: -1 !important;
+}
+
+.dark .json-view-wrapper .w-rjv-key-string {
+  color: var(--foreground) !important; /* Use foreground color for maximum visibility */
+}
+
+.dark .json-view-wrapper .w-rjv-key-string::before {
+  background: var(--foreground) !important;
+  opacity: 0.1 !important;
+}
+
+/* Value styling - Light theme */
+.json-view-wrapper .w-rjv-type-string {
+  color: oklch(0.55 0.15 160) !important; /* Soft teal */
+  font-weight: 400 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  background: oklch(0.55 0.15 160 / 0.1) !important;
+}
+
+.json-view-wrapper .w-rjv-type-number {
+  color: oklch(0.55 0.18 280) !important; /* Soft purple */
+  font-weight: 500 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  background: oklch(0.55 0.18 280 / 0.1) !important;
+}
+
+.json-view-wrapper .w-rjv-type-boolean {
+  color: oklch(0.55 0.16 40) !important; /* Soft orange */
+  font-weight: 500 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  background: oklch(0.55 0.16 40 / 0.1) !important;
+}
+
+.json-view-wrapper .w-rjv-type-null {
+  color: oklch(0.50 0.08 250) !important; /* Muted blue-gray */
+  font-weight: 500 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  background: oklch(0.50 0.08 250 / 0.1) !important;
+}
+
+/* Value styling - Dark theme */
+.dark .json-view-wrapper .w-rjv-type-string {
+  color: oklch(0.75 0.15 170) !important; /* Bright teal */
+  background: oklch(0.75 0.15 170 / 0.2) !important;
+}
+
+.dark .json-view-wrapper .w-rjv-type-number {
+  color: oklch(0.75 0.18 290) !important; /* Bright purple */
+  background: oklch(0.75 0.18 290 / 0.2) !important;
+}
+
+.dark .json-view-wrapper .w-rjv-type-boolean {
+  color: oklch(0.75 0.16 50) !important; /* Bright orange */
+  background: oklch(0.75 0.16 50 / 0.2) !important;
+}
+
+.dark .json-view-wrapper .w-rjv-type-null {
+  color: oklch(0.65 0.08 250) !important; /* Muted blue-gray */
+  background: oklch(0.65 0.08 250 / 0.2) !important;
+}
+
+/* Syntax elements */
+.json-view-wrapper .w-rjv-ellipsis,
+.json-view-wrapper .w-rjv-curlybraces,
+.json-view-wrapper .w-rjv-brackets,
+.json-view-wrapper .w-rjv-colon {
+  color: var(--muted-foreground) !important;
+  opacity: 0.6 !important;
+  font-weight: 300 !important;
+}
+
+.dark .json-view-wrapper .w-rjv-ellipsis,
+.dark .json-view-wrapper .w-rjv-curlybraces,
+.dark .json-view-wrapper .w-rjv-brackets,
+.dark .json-view-wrapper .w-rjv-colon {
+  color: oklch(0.55 0.02 250) !important; /* Subtle gray-blue */
+  opacity: 1 !important;
+}
+
+/* Arrow/expand button */
+.json-view-wrapper .w-rjv-arrow {
+  color: var(--primary) !important;
+  opacity: 0.8 !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  padding: 0.25rem !important;
+  border-radius: 0.25rem !important;
+  margin-right: 0.25rem !important;
+}
+
+.dark .json-view-wrapper .w-rjv-arrow {
+  color: oklch(0.70 0.08 220) !important; /* Muted cyan-blue */
+  opacity: 1 !important;
+}
+
+.json-view-wrapper .w-rjv-arrow:hover {
+  background: var(--muted) !important;
+  opacity: 1 !important;
+  transform: scale(1.1) !important;
+}
+
+.dark .json-view-wrapper .w-rjv-arrow:hover {
+  background: oklch(0.269 0 0) !important;
+  opacity: 1 !important;
+}
+
+/* Object size badge */
+.json-view-wrapper .w-rjv-info {
+  color: var(--muted-foreground) !important;
+  font-size: 0.75rem !important;
+  padding: 0.125rem 0.5rem !important;
+  border-radius: 0.375rem !important;
+  background: var(--muted) !important;
+  opacity: 0.5 !important;
+  margin-left: 0.5rem !important;
+  font-weight: 500 !important;
+}
+
+/* Better indentation */
+.json-view-wrapper .w-rjv-indent {
+  padding-left: 1.5rem !important;
+}
+
+/* Remove default borders and backgrounds */
+.json-view-wrapper .w-rjv-line,
+.json-view-wrapper .w-rjv-item {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Copy button styling */
+.json-view-wrapper .w-rjv-copy-btn {
+  opacity: 0.5 !important;
+  transition: opacity 0.2s ease !important;
+  padding: 0.25rem !important;
+  border-radius: 0.25rem !important;
+}
+
+.json-view-wrapper .w-rjv-line:hover .w-rjv-copy-btn {
+  opacity: 1 !important;
+  background: var(--muted) !important;
+}
+
+/* Better focus states */
+.json-view-wrapper .w-rjv-line:focus-within {
+  background: var(--muted) !important;
+  opacity: 0.5 !important;
+  border-radius: 0.375rem !important;
+}
